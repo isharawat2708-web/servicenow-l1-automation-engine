@@ -1,3 +1,14 @@
+# Python artifacts
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Configuration secrets
+.env
+
+# Local database storage directories
+*/data/*
+*/pg_data/*
 .DS_Store
 data/
 ~

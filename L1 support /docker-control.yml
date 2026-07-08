@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Backend API Service
+  api-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data  # Persists production logs back to your Mac folder
+
+  # Frontend Dashboard Service
+  ui-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api-service  # Ensures the API boots up before the UI launches

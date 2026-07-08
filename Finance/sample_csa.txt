@@ -1,0 +1,19 @@
+CREDIT SUPPORT ANNEX (CSA) - BANK A & COUNTERPARTY Z
+
+Paragraph 1: Valuation and Timing
+The Valuation Agent will calculate the Credit Support Amount and the Delivery Amount on each Valuation Date. The Valuation Date shall be every Local Business Day. The Valuation Time will be the close of business on the preceding Local Business Day.
+
+Paragraph 2: Expected Margins and Thresholds
+(a) "Independent Amount" means $500,000 for Counterparty Z and $0 for Bank A.
+(b) "Threshold" means $1,000,000 for both Bank A and Counterparty Z.
+(c) "Minimum Transfer Amount" (MTA) means $250,000 for both Bank A and Counterparty Z. Any demand for collateral must exceed this MTA limit to trigger a transfer.
+
+Paragraph 3: Eligible Collateral and Haircuts
+The following items shall constitute Eligible Collateral for both parties, subject to the specified Valuation Percentages (Haircuts):
+- USD Cash: 100% (0% Haircut)
+- US Treasuries (Maturity < 5 years): 95% (5% Haircut)
+- US Treasuries (Maturity 5-10 years): 92% (8% Haircut)
+- Mainstream Corporate Bonds: 80% (20% Haircut)
+
+Paragraph 4: Dispute Resolution
+If a party disputes the Valuation Agent's calculation of a Margin Call, that party must notify the other party by 11:00 AM on the Local Business Day following the demand. The parties will consult in good faith to resolve the dispute. If the dispute is not resolved by the close of business, the Valuation Agent will recalculate the exposure using middle-market quotes obtained from three major dealers.

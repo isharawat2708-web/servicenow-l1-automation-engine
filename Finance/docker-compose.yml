@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # 1. Structured Relational Database
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: margin_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: develop_password123
+      POSTGRES_DB: collateral_management
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pg_data:/var/lib/postgresql/data
+
+  # 2. Vector Database
+  vector_db:
+    image: qdrant/qdrant:latest
+    container_name: margin_qdrant
+    restart: always
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+
+  # 3. Core FastAPI Application Container
+  reconciliation_api:
+    build: .
+    container_name: margin_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_HOST=postgres_db  # Points to the service name above
+      - QDRANT_HOST=vector_db      # Points to the service name above
+      - OPENAI_API_KEY=${OPENAI_API_KEY} # Passes your host API key down if present
+    depends_on:
+      - postgres_db
+      - vector_db
